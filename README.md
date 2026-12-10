@@ -10,7 +10,7 @@ This 5-hour hands-on workshop covers installation, authentication, safe agent wo
 
 - 🚀 **Installation & Setup**: CLI, app, IDE, ChatGPT login, and API-key authentication
 - 🛡️ **Safety & Security**: Sandbox modes, approval policies, trusted projects, and reviews
-- 🎯 **Core Features**: AGENTS.md guidance, custom prompts, profiles, and session resumption
+- 🎯 **Core Features**: AGENTS.md guidance, skills, hooks, profiles, and session resumption
 - ⚡ **Agent Skills**: Reusable workflow bundles with scripts, references, and assets
 - 🔧 **Advanced Capabilities**: MCP integration, Codex Cloud, local OSS models, and CI/CD workflows
 - 💻 **Practical Skills**: Real-world exercises in Java, Python, and TypeScript
@@ -26,19 +26,20 @@ This 5-hour hands-on workshop covers installation, authentication, safe agent wo
 
 ```
 codex-training/
-├── slides.md                     # Slidev presentation (160+ slides)
+├── slides.md                     # Slidev presentation (about 130 slides)
 ├── exercises/                    # Hands-on labs with starter code
-│   ├── plan-mode-warmup/        # Lab 0: Plan mode and steering warm-up
-│   ├── java-spring-boot/        # Lab 1: Spring Boot REST API
-│   ├── python-refactoring/      # Lab 2: Legacy code refactoring
-│   ├── react-forms/             # Lab 3: React TypeScript forms
-│   ├── microservices/           # Lab 4: Multi-language microservices
-│   ├── skills-creation/         # Lab 5: Create custom Codex skills
-│   └── mcp-context7/            # Lab 6: Connect current docs through MCP
+│   ├── plan-mode-warmup/        # Lab 1: Plan mode and steering warm-up (in class)
+│   ├── python-refactoring/      # Lab 2: Legacy code refactoring (in class)
+│   ├── skills-creation/         # Lab 3: Create custom Codex skills (in class)
+│   ├── hooks-guardrail/         # Lab 4: Block force pushes with a PreToolUse hook (in class)
+│   ├── mcp-context7/            # Lab 5: Connect current docs through MCP (in class)
+│   ├── java-spring-boot/        # Lab 6: Spring Boot REST API (take-home)
+│   ├── react-forms/             # Lab 7: React TypeScript forms (take-home)
+│   └── microservices/           # Lab 8: Multi-language microservices (take-home)
 ├── config-examples/              # Sample configurations
 │   ├── basic-config.toml        # Minimal setup for beginners
 │   └── advanced-config.toml     # Full features with MCP, profiles
-├── prompts/                      # Custom prompt templates
+├── prompts/                      # Custom prompt templates (deprecated; migrate to skills)
 │   └── *.md                     # security-audit, test-gen, etc.
 ├── docs/                         # Reference documentation
 │   ├── TROUBLESHOOTING.md       # Common issues and solutions
@@ -98,67 +99,84 @@ npm run dev
 # Open browser to http://localhost:3030
 ```
 
+## Slides Online
+
+Every push to `main` that touches `slides.md` rebuilds the deck twice, via the workflows in [`.github/workflows/`](.github/workflows/):
+
+- **Web version** (GitHub Pages): **<https://kousen.github.io/codex-training/>**
+- **PDF**: [`codex-training-slides.pdf`](https://github.com/kousen/codex-training/releases/latest/download/codex-training-slides.pdf) from the rolling `slides-latest` release
+
 ## Exercises
 
-### Lab 0: Planning and Steering Warm-Up
+The five-hour workshop runs **Labs 1–5** in class (about 2 hours of lab time). Start Lab 1 immediately after “Starting Codex” and return to the plan after the permissions discussion. The web search, image input, cloud, enterprise policy, and troubleshooting slides are available for Q&A. **Labs 6–8** are take-home practice.
+
+### Lab 1: Planning and Steering Warm-Up (In Class)
 Learn the current Codex interaction model before the larger labs:
 - Ask Codex to propose a plan before editing
 - Steer an in-flight task with follow-up messages
 - Inspect permissions, model choice, and diffs with slash commands
 
-**Time**: 15-20 minutes
+**Time**: 15–20 minutes
 
-### Lab 1: Spring Boot REST API
+### Lab 2: Python Code Refactoring (In Class)
+Refactor the legacy JSON processor in `python-refactoring/starter/`:
+
+- Add a project rule to `AGENTS.md` and run the supplied JSON fixture
+- Capture current behavior in pytest before editing
+- Refactor file handling, exception handling, and in-place dict mutation while keeping tests green
+
+**Time**: 30–40 minutes
+
+### Lab 3: Skills Creation (In Class)
+Create a custom Codex skill using `$skill-creator`:
+- SKILL.md format with YAML frontmatter
+- Conventional commit message generator
+- Team sharing via repository
+
+**Time**: 25–30 minutes
+
+### Lab 4: Hooks Guardrail (In Class)
+Write a `PreToolUse` hook that blocks `git push --force`:
+- Test the hook script by hand with a sample event
+- Review and trust the hook with `/hooks`
+- Watch Codex get blocked, then verify what `/hooks` trust actually tracks
+
+**Time**: 15–20 minutes
+
+### Lab 5: MCP Servers with Context7 (In Class)
+Connect Codex to current library documentation:
+- Add Context7 as an MCP server
+- Inspect configured MCP tools
+- Use Context7 to look up pytest `tmp_path` for the Lab 2 loader and contrast with Zod v4 live docs
+
+**Time**: 15–20 minutes
+
+### Lab 6: Spring Boot REST API (Take-Home)
 Build a complete task management API with Spring Boot, including:
 - CRUD operations with validation
 - H2 database integration
 - OpenAPI documentation
 - Comprehensive test suite
 
-**Time**: 60-90 minutes
+**Time**: 60–90 minutes
 
-### Lab 2: Python Code Refactoring
-Transform legacy Python code using modern best practices:
-- Add type hints and documentation
-- Implement design patterns
-- Create pytest test suite
-- Setup code quality tools
-
-**Time**: 45-60 minutes
-
-### Lab 3: React TypeScript Forms
+### Lab 7: React TypeScript Forms (Take-Home)
 Create a production-ready registration form with:
-- React Hook Form + Zod validation
+- React Hook Form + Zod v4 validation
 - Accessibility compliance
 - Multi-step workflow
 - Full test coverage
 
-**Time**: 45-60 minutes
+**Time**: 45–60 minutes
 
-### Lab 4: Microservices Architecture
+### Lab 8: Microservices Architecture (Take-Home)
 Build an event-driven microservices system with:
 - Multiple languages (Node.js, Python, Go, Java)
 - RabbitMQ message queue
 - Docker orchestration
 - API gateway
 
-**Time**: 90-120 minutes
-
-### Lab 5: Skills Creation
-Create a custom Codex skill using `$skill-creator`:
-- SKILL.md format with YAML frontmatter
-- Conventional commit message generator
-- Team sharing via repository
-
-**Time**: 30 minutes
-
-### Lab 6: MCP Servers with Context7
-Connect Codex to current library documentation:
-- Add Context7 as an MCP server
-- Inspect configured MCP tools
-- Use current React Hook Form, Zod, pytest, and Spring docs in prompts
-
-**Time**: 15-20 minutes
+**Time**: 90–120 minutes
 
 ## Key Codex Features Covered
 
@@ -166,7 +184,7 @@ Connect Codex to current library documentation:
 - ✅ Terminal UI navigation
 - ✅ Sandbox modes and approval policies
 - ✅ Project memory with AGENTS.md
-- ✅ Custom prompts and profiles
+- ✅ Profiles, skills, and hooks
 - ✅ Session management and resumption
 
 ### Agent Skills
@@ -179,7 +197,7 @@ Connect Codex to current library documentation:
 ### Advanced Features
 - ✅ Model Context Protocol (MCP)
 - ✅ OpenAI models plus local OSS providers through Ollama or LM Studio
-- ✅ Running as MCP server
+- ✅ Headless integration from other tools (`codex exec` / `codex review`)
 - ✅ Codex App, IDE extensions, and Codex Cloud workflows
 - ✅ CI/CD integration
 - ✅ Non-interactive execution
@@ -214,7 +232,7 @@ codex update                   # Update the CLI
 # Configuration
 codex --profile development    # Use specific profile
 codex --sandbox read-only      # Set sandbox mode
-codex --model gpt-6-sol      # Pin a model (/model or codex debug models lists your catalog)
+codex --model <name>           # Pin a model (/model or codex debug models lists your catalog)
 codex --strict-config          # Fail fast on stale/unknown config keys
 codex --search "latest docs"   # Enable live web search for that run
 
@@ -222,9 +240,9 @@ codex --search "latest docs"   # Enable live web search for that run
 codex mcp list                 # List configured MCP servers
 codex mcp login server-name    # OAuth login for supported MCP servers
 codex doctor                   # Diagnose install, config, auth, and runtime health
-codex cloud exec "prompt"      # Launch a cloud task
-codex cloud diff               # Inspect cloud task changes
-codex cloud apply              # Apply cloud task changes locally
+codex cloud exec --env "$ENV_ID" "prompt"      # Launch a cloud task
+codex cloud diff <task-id>     # Inspect cloud task changes
+codex cloud apply <task-id>    # Apply cloud task changes locally
 codex login --device-auth      # Device-auth flow for remote/headless environments
 codex review --uncommitted     # Review local changes
 codex review --base main       # Review your branch against main

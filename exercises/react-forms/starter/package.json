@@ -4,11 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "npm run type-check && vite build",
+    "type-check": "tsc --noEmit",
     "preview": "vite preview",
-    "test": "vitest --passWithNoTests",
-    "test:coverage": "vitest --coverage --passWithNoTests",
-    "lint": "eslint src"
+    "test": "vitest --passWithNoTests"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -25,7 +24,7 @@
     "@vitejs/plugin-react": "^6.0.1",
     "jsdom": "^29.0.0",
     "typescript": "^5.9.3",
-    "vite": "^8.0.0",
-    "vitest": "^4.1.0"
+    "vite": "^8.3.5",
+    "vitest": "^4.1.12"
   }
 }

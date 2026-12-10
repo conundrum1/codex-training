@@ -10,9 +10,10 @@ Automated code review on pull requests using Codex.
 
 **Features:**
 - Triggers on PR open/update
-- Reviews only changed code files
-- Posts review as PR comment
-- Uses cost-effective mini model
+- Reviews the diff for up to 20 changed code files
+- Posts the final Codex response as a PR comment after a successful review
+- Reports CLI errors in the job log
+- Uses gpt-6-luna, the fast, low-cost model
 
 **Setup:**
 
@@ -34,7 +35,7 @@ paths:
   # Add your extensions
 
 # Use different model
---model gpt-6-sol    # More thorough
+--model <name-from-your-catalog>  # e.g. a more capable model for thorough reviews
 --model gpt-6-luna   # Faster, cheaper
 ```
 
@@ -42,5 +43,5 @@ paths:
 
 - Never commit API keys to the repository
 - Use GitHub Secrets for all credentials
-- Prefer `--sandbox read-only --ask-for-approval never` for review-only CI tasks
+- Prefer `--sandbox read-only` for review-only CI tasks (`codex exec` never prompts for approval)
 - Review generated comments before merging

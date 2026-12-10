@@ -1,7 +1,9 @@
-# Lab 5: Skills Creation
+# Lab 3: Skills Creation
 
 ## Objective
 Use Codex to create a custom skill that generates conventional commit messages following team standards.
+
+**Time:** 25–30 minutes
 
 ## Background
 
@@ -63,9 +65,11 @@ $skill-creator Create a skill called commit-gen that helps generate conventional
 
 Review the generated SKILL.md and customize as needed.
 
-### Step 2: Define the Skill Metadata
+### Step 2: Review and Refine the Generated SKILL.md
 
-Edit `~/.agents/skills/commit-gen/SKILL.md`:
+Inspect what `$skill-creator` generated in `~/.agents/skills/commit-gen/SKILL.md`
+(don't just blindly overwrite it—compare it against the reference below and
+refine any missing trigger phrases, commit types, or output format rules):
 
 ````yaml
 ---
@@ -108,9 +112,11 @@ Generate conventional commit messages following project standards.
 ```
 ````
 
-### Step 3: Add Reference Material
+### Step 3: Add Reference Material (If Not Created Already)
 
-Create `~/.agents/skills/commit-gen/references/conventions.md`:
+If `$skill-creator` didn't already add examples under `references/`, create or
+update `~/.agents/skills/commit-gen/references/conventions.md` (keeping bulky
+examples out of `SKILL.md` keeps startup context lean):
 
 ````markdown
 # Conventional Commits Quick Reference
@@ -155,20 +161,34 @@ Use lowercase, typically matching:
 
 ### Step 4: Test Your Skill
 
-1. Stage some changes in a Git repository:
-   ```bash
-   git add .
-   ```
+In a terminal, create a disposable repository with one staged file:
 
-2. Invoke the skill:
-   ```bash
-   $commit-gen
-   ```
+```bash
+# macOS / Linux
+cd "$(mktemp -d)"
+git init -q
+printf '%s\n' '# Inventory API' 'Run the inventory tests with python -m pytest.' > README.md
+git add README.md
+git diff --cached
+codex
+```
 
-3. Alternatively, test implicit invocation:
-   ```bash
-   Write a commit message for my staged changes
-   ```
+On Windows PowerShell:
+
+```powershell
+$tmp = Join-Path $env:TEMP ("commit-gen-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $tmp | Set-Location
+git init -q
+"# Inventory API`nRun the inventory tests with python -m pytest." | Set-Content README.md
+git add README.md
+git diff --cached
+codex
+```
+
+Inside this new Codex session, invoke `$commit-gen`. Compare its suggestion
+with the staged diff. A message such as `docs: document the inventory test command`
+describes the change. Then try implicit invocation: “Write a commit message for
+my staged changes.” Leave the file staged to compare both responses.
 
 ## Success Criteria
 
@@ -191,11 +211,12 @@ Use lowercase, typically matching:
 
 ### Project-Level Sharing
 
-Copy your skill to the project's `.agents/skills/` directory. Codex scans repo
+From the root of the project where you want to share it, copy your skill to the project's `.agents/skills/` directory. Codex scans repo
 skills from the current directory up to the repository root, so this is the
 right location for team-shared workflows.
 
 ```bash
+mkdir -p .agents/skills
 cp -r ~/.agents/skills/commit-gen .agents/skills/
 git add .agents/skills/commit-gen
 git commit -m "chore: add commit-gen skill for team"
@@ -215,12 +236,14 @@ shared skills catalog.
 - **Use scripts for repeatable work**: Put deterministic commands in `scripts/` instead of re-describing them
 - **Iterate**: Refine your skill based on real usage
 
-## Comparison: Skills vs Custom Prompts
+## Comparison: Skills vs Custom Prompts (Deprecated)
 
-| Aspect | Skills | Custom Prompts |
-|--------|--------|----------------|
-| Structure | Directory with SKILL.md + resources | Single text file |
-| Invocation | `$skill-name` or implicit | Manual copy/paste |
-| Sharing | Git-friendly, team-distributable | Single file |
-| Resources | Can include scripts, templates, docs | Text only |
-| Best for | Complex workflows | Simple templates |
+Custom prompts (`~/.codex/prompts/`) are **deprecated** upstream in favor of Agent Skills:
+
+| Aspect | Skills | Custom Prompts (Deprecated) |
+|--------|--------|-----------------------------|
+| Location | `~/.agents/skills/` or `.agents/skills/` | `~/.codex/prompts/` |
+| Structure | Directory with `SKILL.md` + resources | Single `.md` file |
+| Invocation | `$skill-name` or implicit | `/prompts:<name>` |
+| Sharing | Git-friendly, team-distributable | Local to one machine |
+| Resources | Scripts, templates, reference docs | Text only |

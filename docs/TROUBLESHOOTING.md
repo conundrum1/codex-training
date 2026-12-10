@@ -194,7 +194,7 @@ codex
 
 ```bash
 # Launch with a specific known-good model
-codex --model gpt-6-sol
+codex --model <name-from-your-catalog>
 
 # See exactly which models your account can use
 codex debug models
@@ -209,7 +209,7 @@ codex debug models
 grep model ~/.codex/config.toml
 
 # Try with explicit model
-codex --model gpt-6-sol
+codex --model <name-from-your-catalog>
 
 # Use a profile with known-good settings
 # (profiles are per-file since 0.134: ~/.codex/<name>.config.toml)
@@ -275,15 +275,15 @@ lsof -i :8080
 ### Python dependencies fail
 
 ```bash
-# Use virtual environment
-python -m venv venv
-source venv/bin/activate  # or `venv\Scripts\activate` on Windows
+# Use virtual environment (use `python` on Windows PowerShell)
+python3 -m venv venv
+source venv/bin/activate  # or `.\venv\Scripts\Activate.ps1` on Windows PowerShell
 
 # Upgrade pip
-pip install --upgrade pip
+python -m pip install --upgrade pip
 
 # Install dependencies
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Docker containers won't start
@@ -293,11 +293,11 @@ pip install -r requirements.txt
 docker ps
 
 # Reset containers
-docker-compose down -v
-docker-compose up -d
+docker compose down -v
+docker compose up -d
 
 # Check logs
-docker-compose logs rabbitmq
+docker compose logs rabbitmq
 ```
 
 ### React tests fail
@@ -351,7 +351,7 @@ codex
 | Symptom | Likely Cause | Quick Fix |
 |---------|--------------|-----------|
 | "command not found" | Not installed | `brew install --cask codex` |
-| "Authentication failed" | Bad credentials | `mv ~/.codex/auth ~/.codex/auth.backup && codex login` |
+| "Authentication failed" | Bad credentials | `codex logout && codex login` |
 | "Operation not permitted" | Sandbox restriction | Inspect permissions, or relaunch with `--sandbox danger-full-access` |
 | "MCP server failed" | Missing env var | Check `$GITHUB_TOKEN` etc. |
 | "Rate limit exceeded" | Too many requests | Wait 60s or use smaller model |
